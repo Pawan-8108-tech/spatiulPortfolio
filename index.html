@@ -163,6 +163,7 @@ button{font:inherit;border:0;cursor:pointer}
 <script>
 var $=function(s){return document.querySelector(s)};
 var CB='https://s3-ap-south-1.amazonaws.com/nkb-backend-ccbp-media-static/certificates/share/';
+var VW='https://docs.google.com/gview?url=';
 var PJ=[
  ['NxtShop','NEW','A shopping app built with React JS that loads products from an API and handles cart features. Live on Netlify.',['React JS','JavaScript','API','HTML','CSS'],'https://nxtshop-pawan.netlify.app'],
  ['Wikipedia Clone','','A recreation of Wikipedia article browsing. Node.js and Express serve article data from a SQL database.',['Node.js','Express.js','SQL','HTML','CSS'],'https://pawanchauhan.ccbp.tech'],
@@ -186,7 +187,7 @@ var CE=[
 function chips(a){return '<div class="chips">'+a.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
 $('#gp').innerHTML=PJ.map(function(p){return '<div class="card">'+(p[1]?'<span class="new">'+p[1]+'</span>':'')+'<h3>'+p[0]+'</h3><p>'+p[2]+'</p>'+chips(p[3])+'<a class="open" href="'+p[4]+'" target="_blank" rel="noopener">Open live project ↗</a></div>'}).join('');
 $('#gs').innerHTML=SK.map(function(s){return '<div class="card"><span class="lab">'+s[0]+'</span>'+chips(s[1])+'</div>'}).join('');
-$('#gc').innerHTML=CE.map(function(c){return '<div class="card cs"><h3>'+c[0]+'</h3>'+chips(c[1].split(' · '))+'<div class="cd">Issued '+c[2]+'</div>'+(c[3]?'<a class="open" href="'+CB+c[3]+'.pdf" target="_blank" rel="noopener">Verify certificate ↗</a>':'')+'</div>'}).join('');
+$('#gc').innerHTML=CE.map(function(c){return '<div class="card cs"><h3>'+c[0]+'</h3>'+chips(c[1].split(' · '))+'<div class="cd">Issued '+c[2]+'</div>'+(c[3]?'<a class="open" href="'+VW+encodeURIComponent(CB+c[3]+'.pdf')+'">View certificate →</a>':'')+'</div>'}).join('');
 
 /* intro */
 var gone=false;function hide(){if(gone)return;gone=true;$('#in').classList.add('out');setTimeout(function(){$('#in').style.display='none'},600)}
