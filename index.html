@@ -162,30 +162,31 @@ button{font:inherit;border:0;cursor:pointer}
 
 <script>
 var $=function(s){return document.querySelector(s)};
-var CB='https://certificates.ccbp.in/academy/';
+var CB='https://s3-ap-south-1.amazonaws.com/nkb-backend-ccbp-media-static/certificates/share/';
 var PJ=[
  ['NxtShop','NEW','A shopping app built with React JS that loads products from an API and handles cart features. Live on Netlify.',['React JS','JavaScript','API','HTML','CSS'],'https://nxtshop-pawan.netlify.app'],
  ['Wikipedia Clone','','A recreation of Wikipedia article browsing. Node.js and Express serve article data from a SQL database.',['Node.js','Express.js','SQL','HTML','CSS'],'https://pawanchauhan.ccbp.tech'],
  ['Todo Application','','A React task manager: add, complete and delete tasks, saved in the browser with LocalStorage.',['React','LocalStorage'],'https://pawancha.ccbp.tech']
 ];
 var SK=[['Frontend',['HTML & CSS','JavaScript','Bootstrap','Flexbox','React']],['Backend',['Node.js','Express.js','SQL','Python']],['Tools',['Git','Command Line','Operating Systems']],['Learning now',['Data Structures','Algorithms']]];
+/* [title, skills, issued, certificate id (PDF is CB + id + '.pdf')] */
 var CE=[
- ['Build Your Own Responsive Website','Bootstrap · Flexbox','Dec 2024','responsive-website?id=CUKYAKYWLG'],
- ['Build Your Own Static Website','HTML · CSS · Bootstrap','Dec 2024','static-website?id=NRQMIFIITR'],
- ['Introduction to Databases','SQL','Jan 2025','introduction-to-databases?id=MUUARWHDXY'],
- ['XPM 4.0 Fundamentals','Goal Setting · Integrity','Mar 2025','xpm-4-0-fundamentals?id=ZIPGBYSULC'],
- ['Programming Foundations with Python','Python','Aug 2025','programming-foundations-with-python?id=URIOTZZUAV'],
- ['Build Your Own Dynamic Web Application','JavaScript','Feb 2026','dynamic-web-application?id=RQINPRNSCG'],
- ['JavaScript Essentials','JavaScript','Mar 2026','javascript-essentials?id=UHYXIFBKJR'],
- ['Responsive Web Design Using Flexbox','Flexbox','Mar 2026','responsive-web-design-using-flexbox?id=SUEYYGVDBX'],
- ['Intro to OS','Operating Systems','Apr 2026',''],
- ['Developer Foundations','Git · Command Line','May 2026','developer-foundations?id=QCZJDZHUZP'],
- ['Node.js','Node.js','Aug 2026','node-js?id=BMZACMNEUQ']
+ ['Build Your Own Responsive Website','Bootstrap · Flexbox','Dec 2024','CUKYAKYWLG'],
+ ['Build Your Own Static Website','HTML · CSS · Bootstrap','Dec 2024','NRQMIFIITR'],
+ ['Introduction to Databases','SQL','Jan 2025','MUUARWHDXY'],
+ ['XPM 4.0 Fundamentals','Goal Setting · Integrity','Mar 2025','ZIPGBYSULC'],
+ ['Programming Foundations with Python','Python','Aug 2025','URIOTZZUAV'],
+ ['Build Your Own Dynamic Web Application','JavaScript','Feb 2026','RQINPRNSCG'],
+ ['JavaScript Essentials','JavaScript','Mar 2026','UHYXIFBKJR'],
+ ['Responsive Web Design Using Flexbox','Flexbox','Mar 2026','SUEYYGVDBX'],
+ ['Intro to OS','Operating Systems','Apr 2026','DXLZFWCNEV'],
+ ['Developer Foundations','Git · Command Line','May 2026','QCZJDZHUZP'],
+ ['Node.js','Node.js','Aug 2026','BMZACMNEUQ']
 ];
 function chips(a){return '<div class="chips">'+a.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
 $('#gp').innerHTML=PJ.map(function(p){return '<div class="card">'+(p[1]?'<span class="new">'+p[1]+'</span>':'')+'<h3>'+p[0]+'</h3><p>'+p[2]+'</p>'+chips(p[3])+'<a class="open" href="'+p[4]+'" target="_blank" rel="noopener">Open live project ↗</a></div>'}).join('');
 $('#gs').innerHTML=SK.map(function(s){return '<div class="card"><span class="lab">'+s[0]+'</span>'+chips(s[1])+'</div>'}).join('');
-$('#gc').innerHTML=CE.map(function(c){return '<div class="card cs"><h3>'+c[0]+'</h3>'+chips(c[1].split(' · '))+'<div class="cd">Issued '+c[2]+'</div>'+(c[3]?'<a class="open" href="'+CB+c[3]+'" target="_blank" rel="noopener">Verify certificate ↗</a>':'')+'</div>'}).join('');
+$('#gc').innerHTML=CE.map(function(c){return '<div class="card cs"><h3>'+c[0]+'</h3>'+chips(c[1].split(' · '))+'<div class="cd">Issued '+c[2]+'</div>'+(c[3]?'<a class="open" href="'+CB+c[3]+'.pdf" target="_blank" rel="noopener">Verify certificate ↗</a>':'')+'</div>'}).join('');
 
 /* intro */
 var gone=false;function hide(){if(gone)return;gone=true;$('#in').classList.add('out');setTimeout(function(){$('#in').style.display='none'},600)}
